@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#102b2d">
+  <meta name="description" content="An original, illustrated point-and-click adventure. Mend a mechanical garden, help its inhabitants, and wake the Great Clockheart.">
+  <title>The Clockwork Conservatory</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <main id="stage" aria-label="The Clockwork Conservatory">
+    <canvas id="world" width="1280" height="720" aria-label="Illustrated conservatory. Use the Objects button for keyboard-accessible scene interactions."></canvas>
+    <section id="title" class="title-screen">
+      <div class="edition"><span class="little-gear">✧</span> AN ALDER & WREN ADVENTURE <span class="rule"></span></div>
+      <p class="eyebrow">A SMALL TALE OF CURIOUS THINGS</p>
+      <h1><span class="the">The</span>Clockwork<br><em>Conservatory</em></h1>
+      <div class="title-ornament"><span></span> ❧ <span></span></div>
+      <p class="intro">The garden has forgotten how to grow.<br>Perhaps you can help it remember.</p>
+      <div class="title-actions">
+        <button id="new-game" class="primary">New game <span>↗</span></button>
+        <button id="continue" hidden>Continue your story <span>→</span></button>
+        <button id="how-play" class="quiet">How to play <span>?</span></button>
+      </div>
+      <p class="title-bottom">EXPLORE. LISTEN. PUT THINGS RIGHT.</p>
+      <div class="scene-caption"><span>THE FERN GROTTO</span><i>A world waiting to wake.</i></div>
+    </section>
+    <section id="game-ui" hidden>
+      <header class="topbar">
+        <button id="brand" aria-label="Open game menu"><span class="brand-mark">◷</span><span>CLOCKWORK<br><b>CONSERVATORY</b></span></button>
+        <div class="room-heading"><span id="room-number">I</span><div><h2 id="room-name">The Entry Hall</h2><p id="room-subtitle">Where every journey takes root</p></div></div>
+        <div id="gear-tracker" title="Recovered heart-gears" aria-label="0 of 3 heart-gears recovered"><span class="tracker-gear">⚙</span><b>0 / 3</b><small>HEART-GEARS</small></div>
+        <div class="top-actions"><button id="journal-button">Journal <span>J</span></button><button id="hint-button">Hint <span>?</span></button><button id="mute" aria-label="Mute audio" title="Mute audio">♪</button><button id="menu-button" aria-label="Open game menu" title="Menu">☰</button></div>
+      </header>
+      <div id="room-ribbon"><span class="ribbon-dot"></span> <span id="objective-line">Find a way into the Orchid Gallery</span></div>
+      <div id="hover-label" hidden></div>
+      <div class="scene-tools"><button id="objects-button" title="Accessible list of scene objects">Objects <span>O</span></button><button id="reveal-button" title="Toggle hotspot markers (Space)">Reveal <span>◇</span></button></div>
+      <div class="dawn"><span>◐</span> <span id="dawn-time">BEFORE DAWN</span><i>Take your time.</i></div>
+      <button id="narration" class="narration" aria-label="Advance narration">
+        <span class="portrait"><canvas id="portrait" width="54" height="60"></canvas></span>
+        <span class="narration-body"><span id="speaker">WREN <i>· CLOCKMAKER’S APPRENTICE</i></span><span id="line"></span></span><span id="advance">▸</span>
+      </button>
+      <footer class="inventory-area">
+        <div class="verbs" role="group" aria-label="Action verbs"><button data-verb="LOOK" class="active"><span>⌕</span> Look <kbd>1</kbd></button><button data-verb="TAKE"><span>♧</span> Take <kbd>2</kbd></button><button data-verb="USE"><span>⚙</span> Use <kbd>3</kbd></button><button data-verb="TALK"><span>♧</span> Talk <kbd>4</kbd></button></div>
+        <div class="satchel"><div class="satchel-heading"><b>YOUR SATCHEL <span id="item-count">0</span></b><span id="item-instruction">Select an item to use · select a second to combine</span><span class="satchel-pagination"><button id="prev-items" aria-label="Previous inventory items">‹</button><span id="page-count">1 / 1</span><button id="next-items" aria-label="Next inventory items">›</button></span></div><div id="items"></div></div>
+        <div class="statusbar"><span id="selection-status">LOOK · What catches your eye?</span><span id="save-status">Autosave ready</span><span>RIGHT-CLICK TO CYCLE VERBS <i>·</i> SPACE TO REVEAL</span></div>
+      </footer>
+    </section>
+    <section id="ending" class="ending-screen" hidden>
+      <div class="edition"><span class="little-gear">✧</span> THE GARDEN’S NEW KEEPER</div>
+      <p class="eyebrow">LIGHT. WATER. WARMTH.</p>
+      <h1>Some things<br><em>grow on you.</em></h1>
+      <div class="title-ornament"><span></span> ❧ <span></span></div>
+      <p class="ending-copy">The Clockheart turns. The first flower opens.<br>And in the hush before the birds begin,<br>Wren finally understands Alder’s lesson.<br><strong>A little care can set a whole world moving.</strong></p>
+      <div class="end-stats"><div><b id="end-time">12:43</b><span>TIME WELL SPENT</span></div><div><b id="end-hints">0</b><span>HINTS TAKEN</span></div><div><b id="end-items">15</b><span>ITEMS DISCOVERED</span></div></div>
+      <button id="play-again" class="primary">Play again <span>↻</span></button>
+      <p class="title-bottom">THANK YOU FOR TENDING THE GARDEN.</p>
+      <div class="scene-caption"><span>THE GREAT CLOCKHEART</span><i>Every ending is a beginning.</i></div>
+    </section>
+    <div id="overlay" hidden><section id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1"></section></div>
+    <div id="toast" role="status" hidden></div>
+  </main>
+  <p id="viewport-note">A little world, best explored in landscape. Sound is optional. No clock is counting against you.</p>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
